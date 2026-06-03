@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2026 - Schedule</title>
+    <style>
+        :root {
+            --background-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --primary-color: #6200ee;
+            --secondary-color: #03dac6;
+            --card-background: #2c2c2c;
+            --card-border: #444;
+            --input-background: #3a3a3a;
+            --input-border: #555;
+            --focus-glow: #bb86fc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .search-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .search-container input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            border-radius: 5px;
+            background-color: var(--input-background);
+            color: var(--text-color);
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-container input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.3); /* focus-glow with transparency */
+        }
+
+        .schedule {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .talk-card, .break-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            position: relative;
+        }
+
+        .talk-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .break-card {
+            background-color: #3a2e55; /* A slightly different background for breaks */
+            border-color: #7d4ef7;
+            text-align: center;
+        }
+
+        .talk-time {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .talk-title {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .talk-speakers {
+            font-style: italic;
+            color: #b3b3b3;
+            margin-bottom: 10px;
+        }
+
+        .talk-categories {
+            font-size: 0.9em;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .talk-categories span {
+            background-color: #4a4a4a;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        .talk-description {
+            font-size: 0.95em;
+            color: var(--text-color);
+            margin-top: 15px;
+            max-height: 90px; /* Limit height for description */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            position: relative;
+            padding-bottom: 20px; /* Space for the "Read More" button */
+        }
+
+        .talk-description.expanded {
+            max-height: none;
+            overflow: visible;
+        }
+
+        .read-more-btn {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-size: 0.9em;
+            padding: 0;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            text-decoration: underline;
+        }
+
+        .read-more-btn:hover {
+            color: var(--focus-glow);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+
+            .talk-title {
+                font-size: 1.3em;
+            }
+
+            .talk-time {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tech Talks 2026 - Schedule</h1>
+
+        <div class="search-container">
+            <label for="categorySearch">Search by Category:</label>
+            <input type="text" id="categorySearch" placeholder="e.g., AI, Web Dev">
+        </div>
+
+        <ul id="scheduleList" class="schedule">
+            <!-- Schedule items will be populated here by JavaScript -->
+        </ul>
+    </div>
+
+    <script>
+        const talksData = [
+            {
+                title: "The Future of AI in Everyday Life",
+                speakers: ["Dr. Anya Sharma"],
+                categories: ["AI", "Innovation"],
+                duration: 60, // minutes
+                description: "An in-depth look into how Artificial Intelligence is rapidly integrating into our daily routines, from smart home devices to personalized recommendations. We'll explore current trends, ethical considerations, and what the next decade holds for AI-driven technologies."
+            },
+            {
+                title: "Quantum Computing: Beyond the Hype",
+                speakers: ["Prof. Ben Carter", "Dr. Chloe Davis"],
+                categories: ["Quantum Physics", "Future Tech"],
+                duration: 60,
+                description: "Demystifying quantum computing for the non-expert. This talk will cut through the sensationalism to explain the foundational principles, current challenges, and realistic timelines for quantum technology's impact on various industries."
+            },
+            {
+                title: "Secure Web Development with Rust",
+                speakers: ["Ms. Elena Petrova"],
+                categories: ["Web Dev", "Security", "Rust"],
+                duration: 60,
+                description: "Explore the benefits of using Rust for building secure and performant web applications. This session will cover common security pitfalls in web development and demonstrate how Rust's memory safety features can help mitigate them."
+            },
+            {
+                title: "Democratizing Data Science with Low-Code Tools",
+                speakers: ["Mr. David Lee"],
+                categories: ["Data Science", "Low-Code", "Analytics"],
+                duration: 60,
+                description: "Discover how low-code platforms are empowering a new generation of data scientists and analysts. We'll review popular tools, use cases, and best practices for leveraging these platforms to accelerate data-driven insights."
+            },
+            {
+                title: "Blockchain for Enterprise: Real-World Applications",
+                speakers: ["Dr. Grace Hopper"],
+                categories: ["Blockchain", "Enterprise Solutions"],
+                duration: 60,
+                description: "Moving beyond cryptocurrency, this talk will focus on practical enterprise applications of blockchain technology. We'll examine supply chain management, digital identity, and other transformative use cases in various industries."
+            },
+            {
+                title: "Augmented Reality: Crafting Immersive Experiences",
+                speakers: ["Mr. Frank Green"],
+                categories: ["AR", "UX/UI"],
+                duration: 60,
+                description: "Learn the principles of designing compelling augmented reality experiences. This session will cover design considerations, development tools, and best practices for creating interactive AR applications that seamlessly blend digital and physical worlds."
+            }
+        ];
+
+        const eventStartTime = new Date();
+        eventStartTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+        const scheduleList = document.getElementById('scheduleList');
+        const categorySearchInput = document.getElementById('categorySearch');
+
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function calculateSchedule(talks) {
+            let currentTime = new Date(eventStartTime);
+            const schedule = [];
+            const talkDuration = 60; // 1 hour
+            const transitionDuration = 10; // 10 minutes
+            const lunchBreakDuration = 60; // 1 hour
+
+            talks.forEach((talk, index) => {
+                const startTime = new Date(currentTime);
+                const endTime = new Date(startTime.getTime() + talkDuration * 60 * 1000); // Add talk duration
+
+                schedule.push({
+                    ...talk,
+                    startTime: new Date(startTime),
+                    endTime: new Date(endTime)
+                });
+
+                currentTime = new Date(endTime);
+
+                // Add 10-minute transition after each talk, except the last one
+                if (index < talks.length - 1) {
+                    currentTime = new Date(currentTime.getTime() + transitionDuration * 60 * 1000);
+                }
+
+                // Insert lunch break after the 3rd talk
+                if (index === 2) {
+                    const lunchStartTime = new Date(currentTime);
+                    const lunchEndTime = new Date(lunchStartTime.getTime() + lunchBreakDuration * 60 * 1000);
+                    schedule.push({
+                        title: "Lunch Break",
+                        type: "break",
+                        startTime: new Date(lunchStartTime),
+                        endTime: new Date(lunchEndTime),
+                        description: "Enjoy a delicious lunch!"
+                    });
+                    currentTime = new Date(lunchEndTime);
+                    // Add transition after lunch if there are more talks
+                    if (index < talks.length - 1) {
+                        currentTime = new Date(currentTime.getTime() + transitionDuration * 60 * 1000);
+                    }
+                }
+            });
+            return schedule;
+        }
+
+        function renderSchedule(filteredSchedule) {
+            scheduleList.innerHTML = ''; // Clear previous schedule
+            filteredSchedule.forEach(item => {
+                const listItem = document.createElement('li');
+                if (item.type === "break") {
+                    listItem.className = 'break-card';
+                    listItem.innerHTML = `
+                        <span class="talk-time">${formatTime(item.startTime)} - ${formatTime(item.endTime)}</span>
+                        <h2 class="talk-title">${item.title}</h2>
+                        <p>${item.description}</p>
+                    `;
+                } else {
+                    listItem.className = 'talk-card';
+                    const categoriesHtml = item.categories.map(cat => `<span>${cat}</span>`).join('');
+                    listItem.innerHTML = `
+                        <span class="talk-time">${formatTime(item.startTime)} - ${formatTime(item.endTime)}</span>
+                        <h2 class="talk-title">${item.title}</h2>
+                        <p class="talk-speakers">${item.speakers.join(' & ')}</p>
+                        <p class="talk-categories">${categoriesHtml}</p>
+                        <div class="talk-description">
+                            ${item.description}
+                            <button class="read-more-btn">Read More</button>
+                        </div>
+                    `;
+
+                    const descriptionDiv = listItem.querySelector('.talk-description');
+                    const readMoreBtn = listItem.querySelector('.read-more-btn');
+
+                    // Check if description actually needs a "Read More" button
+                    if (descriptionDiv.scrollHeight > descriptionDiv.clientHeight) {
+                        readMoreBtn.addEventListener('click', () => {
+                            descriptionDiv.classList.toggle('expanded');
+                            readMoreBtn.textContent = descriptionDiv.classList.contains('expanded') ? 'Read Less' : 'Read More';
+                        });
+                    } else {
+                        readMoreBtn.style.display = 'none'; // Hide button if content fits
+                    }
+                }
+                scheduleList.appendChild(listItem);
+            });
+        }
+
+        // Initial schedule calculation and render
+        let fullSchedule = calculateSchedule(talksData);
+        renderSchedule(fullSchedule);
+
+        // Search functionality
+        categorySearchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.trim();
+            let filteredSchedule = [];
+
+            if (searchTerm === '') {
+                filteredSchedule = fullSchedule;
+            } else {
+                filteredSchedule = fullSchedule.filter(item => {
+                    if (item.type === "break") return true; // Always show breaks
+                    return item.categories && item.categories.some(category =>
+                        category.includes(searchTerm) // Case-sensitive search
+                    );
+                });
+            }
+            renderSchedule(filteredSchedule);
+        });
+    </script>
+</body>
+</html>
